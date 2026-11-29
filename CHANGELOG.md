@@ -1,3 +1,14 @@
+## 0.12.2
+
+* Syncs with upstream camera 0.12.2 (base 0.11.4):
+  exports `VideoStabilizationMode`; upstream's controller changes
+  (video stabilization, zero-shutter-lag, `setJpegImageQuality`,
+  `videoOutputPath`, persistent recording, dispose-race fix) live in the
+  vendored controller inside camera_platform_interface_frame 2.15.1.
+* Environment constraints unchanged (Dart >=3.7.0) for local
+  verification; upstream requires Dart >=3.11/Flutter 3.41.
+* Example: iOS boilerplate refreshed; Podfile removed upstream-style.
+
 ## NEXT
 
 ## 0.11.4

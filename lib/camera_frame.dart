@@ -17,6 +17,7 @@ export 'package:camera_platform_interface_frame/camera_platform_interface_frame.
         FocusMode,
         ImageFormatGroup,
         ResolutionPreset,
+        VideoStabilizationMode,
         CameraController,
         availableCameras,
         CameraPreview,
