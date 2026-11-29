@@ -27,3 +27,11 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+dependency_overrides:
+  camera_android_frame:
+    path: ../../camera_android_frame
+  camera_avfoundation_frame:
+    path: ../../camera_avfoundation_frame
+  camera_platform_interface_frame:
+    path: ../../camera_platform_interface_frame

@@ -1,3 +1,30 @@
+## 0.13.0
+
+* Software zero-shutter-lag on Android: `setZeroShutterLagEnabled(enabled,
+  software: true)` (via camera_platform_interface_frame ^2.16.0) makes
+  `takePicture` serve the freshest speculated preview frame —
+  ~1.9 ms vs ~1.3 s measured on-device. Preview-resolution output, no
+  AF/AE precapture, no EXIF; skipped when flash may fire.
+  `camera_android_frame` ^0.11.0, `camera_avfoundation_frame` ^0.11.2,
+  `camera_platform_interface_frame` ^2.16.0.
+* Android frame transports: direct-buffer `BinaryCodec` channel and the
+  hybrid bus (`NativeCallable` + FFI seqlock, zero-copy) back
+  `framesStream`/`capturePreviewFrame` — on-device all transports
+  deliver the full ~8 fps production ceiling.
+* Fixes `takePicture` "unconfigured Input/Output Surface" crash on the
+  frame branches (picture reader is again a session output in preview).
+
+## 0.12.2
+
+* Syncs with upstream camera 0.12.2 (base 0.11.4):
+  exports `VideoStabilizationMode`; upstream's controller changes
+  (video stabilization, zero-shutter-lag, `setJpegImageQuality`,
+  `videoOutputPath`, persistent recording, dispose-race fix) live in the
+  vendored controller inside camera_platform_interface_frame 2.15.1.
+* Environment constraints unchanged (Dart >=3.7.0) for local
+  verification; upstream requires Dart >=3.11/Flutter 3.41.
+* Example: iOS boilerplate refreshed; Podfile removed upstream-style.
+
 ## NEXT
 
 ## 0.11.4

@@ -5,7 +5,7 @@ description: A Flutter plugin for controlling the camera. Supports previewing
 repository: https://github.com/zhukeev/camera_frame
 issue_tracker: https://github.com/zhukeev/camera_frame/issues
 
-version: 0.11.4
+version: 0.13.0
 
 environment:
   sdk: ^3.7.0
@@ -20,9 +20,9 @@ flutter:
         default_package: camera_avfoundation_frame
 
 dependencies:
-  camera_android_frame: ^0.10.24
-  camera_avfoundation_frame: ^0.9.20+12
-  camera_platform_interface_frame: ^2.10.12
+  camera_android_frame: ^0.11.0
+  camera_avfoundation_frame: ^0.11.2
+  camera_platform_interface_frame: ^2.16.0
   flutter:
     sdk: flutter
   flutter_plugin_android_lifecycle: ^2.0.2
@@ -33,6 +33,14 @@ dev_dependencies:
   leak_tracker_flutter_testing: any
   mockito: ^5.4.4
   plugin_platform_interface: ^2.1.7
+
+dependency_overrides:
+  camera_android_frame:
+    path: ../camera_android_frame
+  camera_avfoundation_frame:
+    path: ../camera_avfoundation_frame
+  camera_platform_interface_frame:
+    path: ../camera_platform_interface_frame
 
 
 topics:

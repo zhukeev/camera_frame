@@ -106,6 +106,12 @@ class FakeController extends ValueNotifier<CameraValue>
   Future<void> setZoomLevel(double zoom) async {}
 
   @override
+  Future<bool> isZeroShutterLagSupported() async => false;
+
+  @override
+  Future<void> setZeroShutterLagEnabled(bool enabled) async {}
+
+  @override
   Future<void> startImageStream(onLatestImageAvailable onAvailable) async {}
 
   @override
@@ -138,33 +144,56 @@ class FakeController extends ValueNotifier<CameraValue>
   CameraDescription get description => value.description;
 
   @override
+  Future<void> setVideoStabilizationMode(
+    VideoStabilizationMode mode, {
+    bool allowFallback = true,
+  }) async {}
+
+  @override
+  Future<Iterable<VideoStabilizationMode>>
+  getSupportedVideoStabilizationModes() async => <VideoStabilizationMode>[];
+
+  @override
+  Future<void> setJpegImageQuality(int quality) async {}
+
+  @override
   bool supportsImageStreaming() => true;
-  
+
   @override
   Future<CameraImageData> capturePreviewFrame() {
     // TODO: implement capturePreviewFrame
     throw UnimplementedError();
   }
-  
+
   @override
   Future<XFile> capturePreviewFrameJpeg(
-    String outputPath, [int rotation = 0, int quality = 100]) {
+    String outputPath, [
+    int rotation = 0,
+    int quality = 100,
+  ]) {
     // TODO: implement capturePreviewFrameJpeg
     throw UnimplementedError();
   }
-  
+
   @override
-  Future<XFile> saveAsJpeg(CameraImageData imageData, String outputPath, int rotation, int quality) {
+  Future<XFile> saveAsJpeg(
+    CameraImageData imageData,
+    String outputPath,
+    int rotation,
+    int quality,
+  ) {
     // TODO: implement saveAsJpeg
     throw UnimplementedError();
   }
-  
+
   @override
-  Future<void> startFrameStream(void Function(CameraImageData image) onAvailable) {
+  Future<void> startFrameStream(
+    void Function(CameraImageData image) onAvailable,
+  ) {
     // TODO: implement startFrameStream
     throw UnimplementedError();
   }
-  
+
   @override
   Future<void> stopFrameStream() {
     // TODO: implement stopFrameStream
