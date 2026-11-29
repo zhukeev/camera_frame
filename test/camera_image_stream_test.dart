@@ -16,7 +16,7 @@ void main() {
   setUp(() {
     mockPlatform = MockStreamingCameraPlatform();
     CameraPlatform.instance = mockPlatform;
-  }); 
+  });
 
   test('startImageStream() throws $CameraException when uninitialized', () {
     final CameraController cameraController = CameraController(
