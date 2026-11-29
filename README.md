@@ -33,7 +33,7 @@ A set of small, practical extensions on top of the official `camera` plugin, kep
 > (b) how often frames are **delivered to `startListenFrames`**.  
 > It **does not** change the live camera preview or video recording FPS.  
 > Configure it before starting preview/streaming:
-> - **Android:** `VideoCaptureSettings.frameFps` (`Integer?`, `null` = unlimited).
+> - **Android:** `VideoCaptureSettings.frameFps` (`Integer?`, `null` = internal default of ~5 fps).
 > - **iOS:** `mediaSettings.frameFps` (`NSNumber?`, `nil` = internal conservative default).
 
 ---
